@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #f2f3f7;
+  --color-papel: #ffffff;
+  --color-tinta: #121736;
+  --color-suave: #5d6283;
+  --color-linea: #dfe1ea;
+  --color-azul: #1b2a6b;
+  --color-azul-vivo: #3d5afe;
+  --color-rosa: #f3cfda;
+  --color-rosa-suave: #fbeff3;
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+  --font-serif: var(--fuente-serif), Georgia, serif;
+  --font-mono: var(--fuente-mono), ui-monospace, monospace;
+}
+
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--color-fondo); color: var(--color-tinta); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-rosa); color: var(--color-azul); }
+
+.mezcla em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* Píldora del hero: azul a rosa, sin saturar */
+.pildora-degradado {
+  background: linear-gradient(100deg, #1b2a6b 0%, #3a4fa8 48%, #e9b3c4 100%);
+  box-shadow: 0 24px 50px -22px rgb(27 42 107 / .55), inset 0 1px 0 rgb(255 255 255 / .25);
+}
+.cuadricula {
+  background-image:
+    linear-gradient(to right, rgb(27 42 107 / .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(27 42 107 / .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+/* Margen lateral común: alinea todas las secciones al mismo borde */
+.margen { padding-inline: max(20px, 4vw, calc((100vw - 1280px) / 2)); }
+.bordes-suaves { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.cifra-degradado {
+  background: linear-gradient(100deg, var(--color-tinta) 35%, #8d97c9 70%, var(--color-rosa) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Entradas sin parpadeo: solo se ocultan si hay JS y movimiento permitido */
+.js [data-revelar] { opacity: 0; }
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes girar-inverso { to { transform: rotate(-360deg); } }
+@keyframes flotar { 50% { transform: translateY(-10px) rotate(var(--giro, 0deg)); } }
+.orbita { animation: girar 60s linear infinite; }
+.orbita-icono { animation: girar-inverso 60s linear infinite; }
+.flota { animation: flotar 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .orbita, .orbita-icono, .flota { animation: none; }
+}
